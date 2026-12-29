@@ -83,7 +83,14 @@ fun SettingsHubScreen(
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
+    var showAmbilight by remember { mutableStateOf(false) }
+    if (showAmbilight) {
+        AmbilightSettingsScreen(onBack = { showAmbilight = false })
+        return
+    }
+
     val entries = listOfNotNull(
+        HubEntry(Icons.Filled.Tune, "Тест амбилайта", "TextureView, WLED 192.168.1.28:19446, П-образная раскладка 126 LED", { showAmbilight = true }),
         HubEntry(Icons.Filled.Dns, stringResource(R.string.settings_providers_title), stringResource(R.string.settings_providers_subtitle), onOpenProviders),
         HubEntry(Icons.Filled.Extension, stringResource(R.string.settings_addons_title), stringResource(R.string.settings_addons_subtitle), onOpenAddons),
         HubEntry(Icons.Filled.LiveTv, stringResource(R.string.settings_guide_title), stringResource(R.string.settings_guide_subtitle), onOpenGuide),
