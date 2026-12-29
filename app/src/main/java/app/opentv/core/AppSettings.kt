@@ -1549,6 +1549,22 @@ class AppSettings private constructor(context: Context) {
     }
     
     companion object {
+        private const val KEY_AMB_TEXTURE_VIEW = "ambilight_use_texture_view"
+        private const val KEY_AMB_USE_VLC = "ambilight_use_vlc"
+        private const val KEY_AMB_VLC_SW = "ambilight_vlc_sw"
+        private const val KEY_AMB_WLED_ENABLED = "ambilight_wled_enabled"
+        private const val KEY_AMB_WLED_HOST = "ambilight_wled_host"
+        private const val KEY_AMB_WLED_PORT = "ambilight_wled_port"
+        private const val KEY_AMB_PROTOCOL = "ambilight_protocol"
+        private const val KEY_AMB_COLOR_ORDER = "ambilight_color_order"
+        private const val KEY_AMB_BRIGHTNESS = "ambilight_brightness"
+        private const val KEY_AMB_RIGHT_LEDS = "ambilight_right_leds"
+        private const val KEY_AMB_TOP_LEDS = "ambilight_top_leds"
+        private const val KEY_AMB_LEFT_LEDS = "ambilight_left_leds"
+        private const val KEY_AMB_FPS_LIMIT = "ambilight_fps_limit"
+        private const val KEY_AMB_SMOOTHING = "ambilight_smoothing"
+        private const val KEY_AMB_CROP_BARS = "ambilight_crop_black_bars"
+        private const val KEY_AMB_DEBUG_OVERLAY = "ambilight_debug_overlay"
         private const val KEY_THEME = "theme_mode"
         private const val KEY_COLOR_THEME = "color_theme"
         private const val KEY_PURE_BLACK = "pure_black"
