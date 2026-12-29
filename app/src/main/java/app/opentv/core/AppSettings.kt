@@ -1426,7 +1426,128 @@ class AppSettings private constructor(context: Context) {
     private fun persistStringList(key: String, list: List<String>) {
         prefs.edit().putString(key, addonJson.encodeToString(list)).apply()
     }
+// ---- Ambilight test settings -------------------------------------------------------------
 
+    private val _ambilightUseTextureView = MutableStateFlow(prefs.getBoolean(KEY_AMB_TEXTURE_VIEW, true))
+    val ambilightUseTextureView: StateFlow<Boolean> = _ambilightUseTextureView.asStateFlow()
+    fun setAmbilightUseTextureView(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_TEXTURE_VIEW, enabled).apply()
+        _ambilightUseTextureView.value = enabled
+    }
+
+    private val _ambilightUseVlc = MutableStateFlow(prefs.getBoolean(KEY_AMB_USE_VLC, false))
+    val ambilightUseVlc: StateFlow<Boolean> = _ambilightUseVlc.asStateFlow()
+    fun setAmbilightUseVlc(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_USE_VLC, enabled).apply()
+        _ambilightUseVlc.value = enabled
+    }
+
+    private val _ambilightVlcSoftwareDecode = MutableStateFlow(prefs.getBoolean(KEY_AMB_VLC_SW, true))
+    val ambilightVlcSoftwareDecode: StateFlow<Boolean> = _ambilightVlcSoftwareDecode.asStateFlow()
+    fun setAmbilightVlcSoftwareDecode(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_VLC_SW, enabled).apply()
+        _ambilightVlcSoftwareDecode.value = enabled
+    }
+
+    private val _ambilightWledEnabled = MutableStateFlow(prefs.getBoolean(KEY_AMB_WLED_ENABLED, false))
+    val ambilightWledEnabled: StateFlow<Boolean> = _ambilightWledEnabled.asStateFlow()
+    fun setAmbilightWledEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_WLED_ENABLED, enabled).apply()
+        _ambilightWledEnabled.value = enabled
+    }
+
+    private val _ambilightWledHost = MutableStateFlow(prefs.getString(KEY_AMB_WLED_HOST, "192.168.1.28") ?: "192.168.1.28")
+    val ambilightWledHost: StateFlow<String> = _ambilightWledHost.asStateFlow()
+    fun setAmbilightWledHost(host: String) {
+        val v = host.trim().ifEmpty { "192.168.1.28" }
+        prefs.edit().putString(KEY_AMB_WLED_HOST, v).apply()
+        _ambilightWledHost.value = v
+    }
+
+    private val _ambilightWledPort = MutableStateFlow(prefs.getInt(KEY_AMB_WLED_PORT, 19446))
+    val ambilightWledPort: StateFlow<Int> = _ambilightWledPort.asStateFlow()
+    fun setAmbilightWledPort(port: Int) {
+        val v = port.coerceIn(1, 65535)
+        prefs.edit().putInt(KEY_AMB_WLED_PORT, v).apply()
+        _ambilightWledPort.value = v
+    }
+
+    private val _ambilightProtocol = MutableStateFlow(prefs.getString(KEY_AMB_PROTOCOL, "UDP_RAW") ?: "UDP_RAW")
+    val ambilightProtocol: StateFlow<String> = _ambilightProtocol.asStateFlow()
+    fun setAmbilightProtocol(protocol: String) {
+        prefs.edit().putString(KEY_AMB_PROTOCOL, protocol).apply()
+        _ambilightProtocol.value = protocol
+    }
+
+    private val _ambilightColorOrder = MutableStateFlow(prefs.getString(KEY_AMB_COLOR_ORDER, "RGB") ?: "RGB")
+    val ambilightColorOrder: StateFlow<String> = _ambilightColorOrder.asStateFlow()
+    fun setAmbilightColorOrder(order: String) {
+        prefs.edit().putString(KEY_AMB_COLOR_ORDER, order).apply()
+        _ambilightColorOrder.value = order
+    }
+
+    private val _ambilightBrightness = MutableStateFlow(prefs.getInt(KEY_AMB_BRIGHTNESS, 255))
+    val ambilightBrightness: StateFlow<Int> = _ambilightBrightness.asStateFlow()
+    fun setAmbilightBrightness(value: Int) {
+        val v = value.coerceIn(0, 255)
+        prefs.edit().putInt(KEY_AMB_BRIGHTNESS, v).apply()
+        _ambilightBrightness.value = v
+    }
+
+    private val _ambilightRightLeds = MutableStateFlow(prefs.getInt(KEY_AMB_RIGHT_LEDS, 28))
+    val ambilightRightLeds: StateFlow<Int> = _ambilightRightLeds.asStateFlow()
+    fun setAmbilightRightLeds(count: Int) {
+        val v = count.coerceIn(0, 300)
+        prefs.edit().putInt(KEY_AMB_RIGHT_LEDS, v).apply()
+        _ambilightRightLeds.value = v
+    }
+
+    private val _ambilightTopLeds = MutableStateFlow(prefs.getInt(KEY_AMB_TOP_LEDS, 70))
+    val ambilightTopLeds: StateFlow<Int> = _ambilightTopLeds.asStateFlow()
+    fun setAmbilightTopLeds(count: Int) {
+        val v = count.coerceIn(0, 300)
+        prefs.edit().putInt(KEY_AMB_TOP_LEDS, v).apply()
+        _ambilightTopLeds.value = v
+    }
+
+    private val _ambilightLeftLeds = MutableStateFlow(prefs.getInt(KEY_AMB_LEFT_LEDS, 28))
+    val ambilightLeftLeds: StateFlow<Int> = _ambilightLeftLeds.asStateFlow()
+    fun setAmbilightLeftLeds(count: Int) {
+        val v = count.coerceIn(0, 300)
+        prefs.edit().putInt(KEY_AMB_LEFT_LEDS, v).apply()
+        _ambilightLeftLeds.value = v
+    }
+
+    private val _ambilightFpsLimit = MutableStateFlow(prefs.getInt(KEY_AMB_FPS_LIMIT, 30))
+    val ambilightFpsLimit: StateFlow<Int> = _ambilightFpsLimit.asStateFlow()
+    fun setAmbilightFpsLimit(fps: Int) {
+        val v = fps.coerceIn(5, 60)
+        prefs.edit().putInt(KEY_AMB_FPS_LIMIT, v).apply()
+        _ambilightFpsLimit.value = v
+    }
+
+    private val _ambilightSmoothing = MutableStateFlow(prefs.getFloat(KEY_AMB_SMOOTHING, 0.35f))
+    val ambilightSmoothing: StateFlow<Float> = _ambilightSmoothing.asStateFlow()
+    fun setAmbilightSmoothing(alpha: Float) {
+        val v = alpha.coerceIn(0.05f, 1.0f)
+        prefs.edit().putFloat(KEY_AMB_SMOOTHING, v).apply()
+        _ambilightSmoothing.value = v
+    }
+
+    private val _ambilightCropBlackBars = MutableStateFlow(prefs.getBoolean(KEY_AMB_CROP_BARS, true))
+    val ambilightCropBlackBars: StateFlow<Boolean> = _ambilightCropBlackBars.asStateFlow()
+    fun setAmbilightCropBlackBars(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_CROP_BARS, enabled).apply()
+        _ambilightCropBlackBars.value = enabled
+    }
+
+    private val _ambilightDebugOverlay = MutableStateFlow(prefs.getBoolean(KEY_AMB_DEBUG_OVERLAY, true))
+    val ambilightDebugOverlay: StateFlow<Boolean> = _ambilightDebugOverlay.asStateFlow()
+    fun setAmbilightDebugOverlay(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AMB_DEBUG_OVERLAY, enabled).apply()
+        _ambilightDebugOverlay.value = enabled
+    }
+    
     companion object {
         private const val KEY_THEME = "theme_mode"
         private const val KEY_COLOR_THEME = "color_theme"
